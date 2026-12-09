@@ -117,7 +117,7 @@
   .fix .bd{background:var(--peach)} .ok .bd{background:var(--teal)}
   .bs{margin:0;padding-left:20px;font-size:15px;color:var(--ink)}
   .bs li{margin:4px 0}
-  .bp{margin:0;font-size:15px;color:var(--ink)}
+  .steps p.bp{margin:0;font-size:15px;color:var(--ink)}
   .bs li::marker{color:var(--muted);font-weight:600}
   .out{display:flex;flex-direction:column;gap:8px;margin-top:10px}
   .o{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
@@ -262,14 +262,26 @@
         <div class="num">2</div>
         <div>
           <div class="st">Claude переводит <span class="who">Claude</span></div>
-          <p>В течение часа вносит сертификат в реестр, переводит и присылает письмо <b>«На проверку»</b>. Не получилось — придёт письмо с ошибкой: тогда переведите файл через чат.</p>
+          <p>В течение часа вносит сертификат в реестр, переводит и присылает письмо с темой <b>«На проверку»</b>. Не получилось — придёт письмо с ошибкой: тогда переведите файл через чат.</p>
         </div>
       </li>
       <li class="you">
         <div class="num">3</div>
         <div>
-          <div class="st">Проверьте и подтвердите <span class="who">Вы</span></div>
-          <p>Исправьте Word прямо в папке «На проверку», имя не меняйте. Затем поставьте в реестре статус <b>«Проверено»</b>.</p>
+          <div class="st">Проверьте перевод <span class="who">Вы</span></div>
+          <div class="fork">
+            <div class="branch fix">
+              <div class="bh"><span class="bd" aria-hidden="true">✎</span>Есть замечания</div>
+              <ol class="bs">
+                <li>Исправьте Word прямо в папке «На проверку», имя файла не меняйте</li>
+                <li>В реестре поставьте статус <b>«Проверено»</b></li>
+              </ol>
+            </div>
+            <div class="branch ok">
+              <div class="bh"><span class="bd" aria-hidden="true">✓</span>Нет замечаний</div>
+              <p class="bp">Просто поставьте в реестре статус <b>«Проверено»</b></p>
+            </div>
+          </div>
           <div class="acts">
             <a class="btn ghost" href="https://drive.google.com/drive/folders/1txrkoPZGTWR5-AD2kIGw1puQwWSem08l" target="_blank" rel="noopener">Папка «На проверку»</a>
             <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1AzQY5_hxx9QlFLZksBg7szGftuqz_M8bI1WV2_QShEk" target="_blank" rel="noopener">Реестр сертификатов</a>
