@@ -134,6 +134,11 @@
   .clear:hover{color:var(--err);border-color:var(--err);background:var(--err-soft)}
   .clear:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
+  .me{margin-bottom:12px;font-size:14px;color:var(--muted)}
+  .me b{color:var(--ink);font-weight:600}
+  .link{appearance:none;border:0;background:none;padding:0;margin-left:6px;font:inherit;color:var(--teal);text-decoration:underline;cursor:pointer}
+  .link:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+
   footer{margin-top:28px;text-align:center;font-size:14px;color:var(--muted)}
 
   @media (max-width:640px){
@@ -248,9 +253,10 @@
         <div class="num">1</div>
         <div>
           <div class="st">Загрузите PDF <span class="who">Вы</span></div>
-          <p>Код доступа и e-mail введите один раз — страница их запомнит.</p>
+          <p>Код доступа и Gmail нужны только при первой отправке — дальше страница их запомнит.</p>
           <form class="upload" id="form" novalidate>
-            <div class="row">
+            <div class="me" id="me" hidden>Отправляет: <b id="meEmail"></b> <button type="button" class="link" id="meChange">Изменить</button></div>
+            <div class="row" id="creds">
               <div><label class="f" for="code">Код доступа</label><input type="password" id="code" autocomplete="current-password" required></div>
               <div><label class="f" for="email">Ваш Gmail</label><input type="email" id="email" autocomplete="email" placeholder="name@gmail.com" required></div>
             </div>
@@ -349,6 +355,9 @@
 
   var msg=$('msg'), send=$('send');
   $('code').value=sGet('ps_code'); $('email').value=sGet('ps_email');
+  function showCreds(on){$('creds').hidden=!on;$('me').hidden=on;if(!on){$('meEmail').textContent=$('email').value.trim()}}
+  showCreds(!(sGet('ps_code')&&GMAIL.test(sGet('ps_email'))));
+  $('meChange').addEventListener('click',function(){showCreds(true);$('email').focus()});
   $('email').addEventListener('blur',function(){var v=this.value.trim();if(v&&!GMAIL.test(v)){say('Ошибка: нужен адрес Gmail — …@gmail.com.','err')}});
   function say(t,k){msg.className='msg'+(k?' '+k:'');msg.textContent=t}
   function resetFile(){picked=null;$('warn').hidden=true;$('clearFile').hidden=true;$('file').value='';$('fileName').textContent=EMPTY_NAME;$('fileHint').textContent=EMPTY_HINT}
@@ -373,8 +382,8 @@
     e.preventDefault();
     if(!API_URL) return;
     var code=$('code').value.trim(), email=$('email').value.trim(), file=picked;
-    if(!code){say('Введите код доступа.','err');$('code').focus();return}
-    if(!GMAIL.test(email)){say('Ошибка: нужен адрес Gmail — …@gmail.com.','err');$('email').focus();return}
+    if(!code){showCreds(true);say('Введите код доступа.','err');$('code').focus();return}
+    if(!GMAIL.test(email)){showCreds(true);say('Ошибка: нужен адрес Gmail — …@gmail.com.','err');$('email').focus();return}
     if(!file){say('Выберите PDF.','err');return}
     send.disabled=true; send.innerHTML='<span class="spin" aria-hidden="true"></span>Отправляю…'; say('');
     var r=new FileReader();
@@ -384,8 +393,8 @@
       fetch(API_URL,{method:'POST',body:JSON.stringify({action:'upload',code:code,email:email,name:file.name,data:data})})
         .then(function(res){if(!res.ok) throw new Error('Сервер ответил '+res.status);return res.json()})
         .then(function(res){
-          if(!res.ok){ if(res.auth===false){sSet('ps_code','')} throw new Error(res.error||'Ошибка сервера') }
-          sSet('ps_code',code); sSet('ps_email',email);
+          if(!res.ok){ if(res.auth===false){sSet('ps_code','');$('code').value='';showCreds(true)} throw new Error(res.error||'Ошибка сервера') }
+          sSet('ps_code',code); sSet('ps_email',email); showCreds(false);
           say('Готово: «'+res.data.name+'» в очереди. Письмо «На проверку» придёт на '+email+' в течение часа (будни, 1:30–10:30).','ok');
           resetFile();
         })
