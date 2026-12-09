@@ -148,6 +148,8 @@
   .tipw:hover .tipt,.tipw.open .tipt,.tipb:focus-visible+.tipt{opacity:1;visibility:visible}
   @media (max-width:640px){.tipt{left:auto;right:-10px;transform:none}.tipt::before{left:auto;right:16px;transform:rotate(45deg)}}
 
+  h2.h-tip{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+
   footer{margin-top:28px;text-align:center;font-size:14px;color:var(--muted)}
 
   @media (max-width:640px){
@@ -252,8 +254,7 @@
   </section>
 
   <section class="card" role="tabpanel" id="panel-small" aria-labelledby="tab-small" hidden>
-    <h2>Через форму</h2>
-    <p class="lead">Работает по будням, 1:30–10:30 по времени Нидерландов.</p>
+    <h2 class="h-tip">Через форму <span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tipf0">?</button><span class="tipt" role="tooltip" id="tipf0">Работает по будням, 1:30–10:30 по времени Нидерландов.</span></span></h2>
     <ol class="steps">
       <li class="you">
         <div class="num">1</div>
