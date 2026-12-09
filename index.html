@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Перевод сертификатов</title>
+<script>
+  // ▼▼▼ Адрес веб-приложения Apps Script (заканчивается на /exec) ▼▼▼
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxY7wKMrvx0K641-42DyW3u0twG46Pvw-pjxIuMHs2rSeGFdsTzA6IVnqZzLk5I8CtJ/exec';
+  // ▲▲▲
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#2C6063; --ink:#272D31; --peach:#D9A98D; --blue:#7DBDEA;
+    --bg:#F3F1EE; --card:#FFFFFF; --muted:#5E676C; --line:#E7E3DE;
+    --peach-soft:#F6EAE3; --blue-soft:#E6F2FB; --teal-soft:#E3EEEE;
+    --err:#B3412F; --err-soft:#FBE7E4;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:780px;margin:0 auto;padding:44px 20px 64px}
+  a{color:var(--teal)}
+
+  header{background:var(--teal);color:#fff;border-radius:24px;padding:38px 40px;position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;right:-70px;top:-90px;width:240px;height:240px;border-radius:50%;background:var(--peach)}
+  header::after{content:"";position:absolute;right:90px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:var(--blue)}
+  header *{position:relative;z-index:1}
+  .eyebrow{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#CFE2E2}
+  h1{margin:0;font-size:40px;line-height:1.1;font-weight:700;max-width:460px}
+  header p.sub{margin:14px 0 0;font-size:18px;color:#DCEAEA;max-width:440px}
+
+  h2{margin:0 0 6px;font-size:24px;font-weight:700}
+  .lead{margin:0 0 22px;color:var(--muted);font-size:16px}
+  .card{background:var(--card);border-radius:24px;padding:32px 36px;margin-top:18px;border:1px solid var(--line)}
+
+  .choose{margin-top:24px}
+  .choose h2{margin-left:4px}
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .path{appearance:none;font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 22px 20px;display:flex;gap:16px;align-items:flex-start;transition:border-color .15s,box-shadow .15s}
+  .path:hover{border-color:#C9D4D4}
+  .path:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .path[aria-selected="true"]{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+  .path .ic{flex-shrink:0;width:56px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .path.small .ic{background:var(--peach-soft);color:#8A5537}
+  .path.big .ic{background:var(--blue-soft);color:#2F6E98}
+  .path b{display:block;font-size:18px;font-weight:600}
+  .path span.d{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+
+  .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .steps>li{display:grid;grid-template-columns:44px 1fr;gap:16px;position:relative;padding-bottom:24px}
+  .steps>li:last-child{padding-bottom:0}
+  .steps>li:not(:last-child)::after{content:"";position:absolute;left:21px;top:48px;bottom:4px;width:2px;background:repeating-linear-gradient(to bottom,var(--line) 0 6px,transparent 6px 11px)}
+  .num{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#fff}
+  .you .num{background:var(--peach)} .claude .num{background:var(--teal)} .done .num{background:var(--blue)}
+  .st{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 2px;font-size:18px;font-weight:600}
+  .who{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+  .you .who{background:var(--peach-soft);color:#8A5537}
+  .claude .who{background:var(--teal-soft);color:var(--teal)}
+  .done .who{background:var(--blue-soft);color:#2F6E98}
+  .steps p{margin:0;color:var(--muted);font-size:15px}
+  .steps p b{color:var(--ink);font-weight:600}
+  .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+  .btn{appearance:none;border:0;cursor:pointer;font:inherit;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+  .btn.primary{background:var(--teal);color:#fff}
+  .btn.primary:hover{background:#234E50}
+  .btn.primary:disabled{background:#9BB3B4;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid #D5D9DB}
+  .btn.ghost:hover{border-color:var(--teal);color:var(--teal)}
+  .btn.copy{background:var(--teal-soft);color:var(--teal)}
+  .btn.copy:hover{background:#D3E5E5}
+  .btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+  .upload{margin-top:14px;background:#FAFAF9;border:1px solid var(--line);border-radius:18px;padding:20px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  label.f{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  input[type=email],input[type=password]{width:100%;font:inherit;font-size:15px;padding:11px 14px;border-radius:12px;border:1px solid #D5D9DB;background:#fff;color:var(--ink)}
+  input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+  .drop{position:relative;display:flex;gap:18px;align-items:center;padding:20px;border:2px dashed #C9D1D1;border-radius:16px;background:#F1F5F4;cursor:pointer;transition:border-color .15s,background .15s}
+  .drop:hover,.drop.over{border-color:var(--teal);background:var(--teal-soft)}
+  .drop:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+  .drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .drop .tag{flex-shrink:0;font-size:30px;font-weight:700;color:var(--teal);letter-spacing:-.02em}
+  .drop .w{font-weight:600}
+  .drop .h{font-size:14px;color:var(--muted)}
+  .submit{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+  .msg{font-size:14px;border-radius:12px}
+  .msg.ok{background:var(--teal-soft);color:var(--teal);padding:10px 14px}
+  .msg.err{background:var(--err-soft);color:var(--err);padding:10px 14px}
+  .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+
+  .note{margin-top:18px;display:flex;gap:14px;align-items:flex-start;background:var(--peach-soft);border-radius:16px;padding:16px 18px;font-size:15px;color:#5B4033}
+  .note .i{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--peach);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+
+  details.setup{margin-top:20px;border:1px solid var(--line);border-radius:16px;background:#FAFAF9}
+  details.setup summary{cursor:pointer;padding:16px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details.setup summary::-webkit-details-marker{display:none}
+  details.setup summary::after{content:"+";font-size:22px;color:var(--teal);line-height:1}
+  details.setup[open] summary::after{content:"−"}
+  .setlist{list-style:none;margin:0;padding:0 18px 18px;display:flex;flex-direction:column;gap:10px}
+  .setlist li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+  .setlist .t{font-weight:600;font-size:15px}
+  .setlist .d{font-size:13px;color:var(--muted)}
+
+  footer{margin-top:28px;text-align:center;font-size:14px;color:var(--muted)}
+
+  @media (max-width:640px){
+    .wrap{padding:20px 14px 48px}
+    header{padding:30px 24px 96px}
+    header::before{width:150px;height:150px;right:-50px;top:auto;bottom:-70px}
+    header::after{width:70px;height:70px;right:120px;bottom:-30px}
+    h1{font-size:32px}
+    .card{padding:24px 18px}
+    .paths,.row{grid-template-columns:1fr}
+    .steps>li{grid-template-columns:36px 1fr;gap:12px}
+    .num{width:36px;height:36px;font-size:16px}
+    .steps>li:not(:last-child)::after{left:17px;top:40px}
+    .setlist li{flex-direction:column;align-items:flex-start}
+    .btn{white-space:normal}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Памятка переводчика</p>
+    <h1>Перевод сертификатов</h1>
+    <p class="sub">PDF сертификата качества → Word на русском. Переводит Claude, проверяете вы.</p>
+  </header>
+
+  <section class="choose" aria-labelledby="choose-h">
+    <h2 id="choose-h">Какой у вас файл?</h2>
+    <div class="paths" role="tablist" aria-label="Способ перевода">
+      <button class="path small" type="button" role="tab" id="tab-small" aria-controls="panel-small" aria-selected="true">
+        <span class="ic">≤1 МБ</span>
+        <span><b>Маленький PDF</b><span class="d">Загрузите здесь — переведётся сам в течение часа</span></span>
+      </button>
+      <button class="path big" type="button" role="tab" id="tab-big" aria-controls="panel-big" aria-selected="false" tabindex="-1">
+        <span class="ic">&gt;1 МБ</span>
+        <span><b>Крупный PDF или срочно</b><span class="d">Переведите в своём чате Claude</span></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="card" role="tabpanel" id="panel-small" aria-labelledby="tab-small">
+    <h2>Маленький файл — через форму</h2>
+    <p class="lead">Работает по будням, 1:30–10:30 по времени Нидерландов.</p>
+    <ol class="steps">
+      <li class="you">
+        <div class="num">1</div>
+        <div>
+          <div class="st">Загрузите PDF <span class="who">Вы</span></div>
+          <p>Код доступа и e-mail введите один раз — страница их запомнит.</p>
+          <form class="upload" id="form" novalidate>
+            <div class="row">
+              <div><label class="f" for="code">Код доступа</label><input type="password" id="code" autocomplete="current-password" required></div>
+              <div><label class="f" for="email">Ваш e-mail</label><input type="email" id="email" autocomplete="email" placeholder="name@company.com" required></div>
+            </div>
+            <label class="drop" id="drop">
+              <input type="file" id="file" accept=".pdf,application/pdf">
+              <span class="tag" aria-hidden="true">PDF</span>
+              <span><span class="w" id="fileName">Перетащите файл сюда или нажмите, чтобы выбрать</span><br><span class="h" id="fileHint">Один PDF до 1 МБ</span></span>
+            </label>
+            <div class="submit">
+              <button class="btn primary" type="submit" id="send">Отправить на перевод</button>
+              <div class="msg" id="msg" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </li>
+      <li class="claude">
+        <div class="num">2</div>
+        <div>
+          <div class="st">Claude переводит <span class="who">Claude</span></div>
+          <p>В течение часа вносит сертификат в реестр, переводит и присылает письмо <b>«На проверку»</b>. Не получилось — придёт письмо с ошибкой: тогда переведите файл через чат.</p>
+        </div>
+      </li>
+      <li class="you">
+        <div class="num">3</div>
+        <div>
+          <div class="st">Проверьте и подтвердите <span class="who">Вы</span></div>
+          <p>Исправьте Word прямо в папке «На проверку», имя не меняйте. Затем поставьте в реестре статус <b>«Проверено»</b>.</p>
+          <div class="acts">
+            <a class="btn ghost" href="https://drive.google.com/drive/folders/1txrkoPZGTWR5-AD2kIGw1puQwWSem08l" target="_blank" rel="noopener">Папка «На проверку»</a>
+            <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1AzQY5_hxx9QlFLZksBg7szGftuqz_M8bI1WV2_QShEk" target="_blank" rel="noopener">Реестр сертификатов</a>
+          </div>
+        </div>
+      </li>
+      <li class="done">
+        <div class="num">4</div>
+        <div>
+          <div class="st">Готово <span class="who">Claude</span></div>
+          <p>При следующем запуске Word и PDF лягут в «Готово», придёт письмо <b>«Готово»</b>.</p>
+          <div class="acts"><a class="btn ghost" href="https://drive.google.com/drive/folders/1ed-jZNTLMiEZQnMyc5HVUlFi0yyLTK-9" target="_blank" rel="noopener">Папка «Готово»</a></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="card" role="tabpanel" id="panel-big" aria-labelledby="tab-big" hidden>
+    <h2>Крупный файл — через чат Claude</h2>
+    <p class="lead">Любой размер, сразу и в любое время.</p>
+    <ol class="steps">
+      <li class="you">
+        <div class="num">1</div>
+        <div>
+          <div class="st">Отправьте PDF в чат <span class="who">Вы</span></div>
+          <p>Откройте новый чат, прикрепите файл и вставьте команду.</p>
+          <div class="acts">
+            <a class="btn primary" href="https://claude.ai/new" target="_blank" rel="noopener">Открыть Claude →</a>
+            <button class="btn copy" type="button" data-copy="Переведи сертификат">Скопировать «Переведи сертификат»</button>
+          </div>
+        </div>
+      </li>
+      <li class="claude">
+        <div class="num">2</div>
+        <div>
+          <div class="st">Claude переводит <span class="who">Claude</span></div>
+          <p>Word придёт в чат, копия — в папку «На проверку», на почту — письмо <b>«Перевод готов»</b>. Вопросы — в чате, в документе пометок нет.</p>
+        </div>
+      </li>
+      <li class="you">
+        <div class="num">3</div>
+        <div>
+          <div class="st">Проверьте <span class="who">Вы</span></div>
+          <p>Нужно поправить одну форму — пришлите её в тот же чат с командой.</p>
+          <div class="acts"><button class="btn copy" type="button" data-copy="Замени страницу">Скопировать «Замени страницу»</button></div>
+        </div>
+      </li>
+      <li class="done">
+        <div class="num">4</div>
+        <div>
+          <div class="st">Подтвердите <span class="who">Вы → Claude</span></div>
+          <p>Приложите исправленный Word целиком и напишите команду. Word и PDF лягут в «Готово», придёт письмо <b>«Готово»</b>.</p>
+          <div class="acts"><button class="btn copy" type="button" data-copy="Проверено">Скопировать «Проверено»</button></div>
+        </div>
+      </li>
+    </ol>
+
+    <details class="setup">
+      <summary>Первый раз? Настройка на 5 минут</summary>
+      <ol class="setlist">
+        <li><div><div class="t">1. Загрузите навык в Claude</div><div class="d">Файл на Google Диске · Настройки → Навыки → загрузить zip</div></div><a class="btn ghost" href="https://drive.google.com/uc?export=download&amp;id=1FMdOFzLQz3Jemwy9aUdpCQRlrH1O-yvD" target="_blank" rel="noopener">Скачать навык</a></li>
+        <li><div><div class="t">2. Подключите Google Диск, Таблицы и Gmail</div><div class="d">Настройки → Коннекторы</div></div><a class="btn ghost" href="https://claude.ai/settings/connectors" target="_blank" rel="noopener">Открыть настройки</a></li>
+        <li><div><div class="t">3. Получите доступ к папке «Сертификаты»</div><div class="d">Попросите доступ «Редактор»</div></div><a class="btn ghost" href="https://drive.google.com/drive/folders/1tPvauFwxJi4nEXLRVDkt_XHjNJUX3S8L" target="_blank" rel="noopener">Папка на Диске</a></li>
+      </ol>
+    </details>
+  </section>
+
+  <div class="note"><span class="i">i</span><div><b>Скан и срочно?</b> Сканы иногда не проходят автоматически даже до 1 МБ. Если перевод нужен сегодня — сразу используйте чат.</div></div>
+
+  <footer>Вопросы по процессу — к ответственному за перевод сертификатов</footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var MAX=1024*1024, picked=null;
+  var EMPTY_NAME='Перетащите файл сюда или нажмите, чтобы выбрать', EMPTY_HINT='Один PDF до 1 МБ';
+  function sGet(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+  function sSet(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+
+  var tabs=[$('tab-small'),$('tab-big')];
+  function select(t){
+    tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on;});
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){select(b)});
+    b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+1)%2];select(n);n.focus();e.preventDefault();}});
+  });
+  if(location.hash==='#chat') select(tabs[1]);
+
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var old=b.textContent;
+      var done=function(){b.textContent='Скопировано ✓';setTimeout(function(){b.textContent=old},1400)};
+      if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.copy).then(done,function(){})}
+    });
+  });
+
+  var msg=$('msg'), send=$('send');
+  $('code').value=sGet('ps_code'); $('email').value=sGet('ps_email');
+  function say(t,k){msg.className='msg'+(k?' '+k:'');msg.textContent=t}
+  function resetFile(){picked=null;$('file').value='';$('fileName').textContent=EMPTY_NAME;$('fileHint').textContent=EMPTY_HINT}
+  if(!API_URL){send.disabled=true;say('Форма ещё не подключена — пока переводите через чат.','err');}
+
+  function pick(f){
+    resetFile();
+    if(!f) return;
+    if(!/\.pdf$/i.test(f.name)){say('Нужен файл PDF.','err');return}
+    if(f.size>MAX){say('Файл '+(f.size/1048576).toFixed(1)+' МБ — больше 1 МБ. Переведите его через чат.','err');return}
+    picked=f; $('fileName').textContent=f.name; $('fileHint').textContent=Math.max(1,Math.round(f.size/1024))+' КБ';
+    if(API_URL) say('');
+  }
+  $('file').addEventListener('change',function(){pick(this.files[0])});
+  var drop=$('drop');
+  ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+  drop.addEventListener('drop',function(e){pick(e.dataTransfer.files[0])});
+
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!API_URL) return;
+    var code=$('code').value.trim(), email=$('email').value.trim(), file=picked;
+    if(!code){say('Введите код доступа.','err');$('code').focus();return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say('Введите корректный e-mail.','err');$('email').focus();return}
+    if(!file){say('Выберите PDF.','err');return}
+    send.disabled=true; send.innerHTML='<span class="spin" aria-hidden="true"></span>Отправляю…'; say('');
+    var r=new FileReader();
+    r.onerror=function(){say('Не удалось прочитать файл.','err');send.disabled=false;send.textContent='Отправить на перевод'};
+    r.onload=function(){
+      var data=String(r.result).split(',')[1]||'';
+      fetch(API_URL,{method:'POST',body:JSON.stringify({action:'upload',code:code,email:email,name:file.name,data:data})})
+        .then(function(res){if(!res.ok) throw new Error('Сервер ответил '+res.status);return res.json()})
+        .then(function(res){
+          if(!res.ok){ if(res.auth===false){sSet('ps_code','')} throw new Error(res.error||'Ошибка сервера') }
+          sSet('ps_code',code); sSet('ps_email',email);
+          say('Готово: «'+res.data.name+'» в очереди. Письмо «На проверку» придёт на '+email+' в течение часа (будни, 1:30–10:30).','ok');
+          resetFile();
+        })
+        .catch(function(err){say(err instanceof TypeError?'Нет связи с сервером. Проверьте интернет или переведите через чат.':err.message,'err')})
+        .then(function(){send.disabled=false;send.textContent='Отправить на перевод'});
+    };
+    r.readAsDataURL(file);
+  });
+})();
+</script>
+</body>
+</html>
