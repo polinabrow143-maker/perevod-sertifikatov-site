@@ -244,7 +244,7 @@
           <form class="upload" id="form" novalidate>
             <div class="row">
               <div><label class="f" for="code">Код доступа</label><input type="password" id="code" autocomplete="current-password" required></div>
-              <div><label class="f" for="email">Ваш e-mail</label><input type="email" id="email" autocomplete="email" placeholder="name@company.com" required></div>
+              <div><label class="f" for="email">Ваш Gmail</label><input type="email" id="email" autocomplete="email" placeholder="name@gmail.com" required></div>
             </div>
             <label class="drop" id="drop">
               <input type="file" id="file" accept=".pdf,application/pdf">
@@ -313,7 +313,7 @@
 (function(){
   'use strict';
   var $=function(id){return document.getElementById(id)};
-  var MAX=1024*1024, picked=null;
+  var MAX=1024*1024, picked=null, GMAIL=/^[a-z0-9.+_-]+@(gmail|googlemail)\.com$/i;
   var EMPTY_NAME='Перетащите файл сюда или нажмите, чтобы выбрать', EMPTY_HINT='Один PDF до 1 МБ';
   function sGet(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
   function sSet(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
@@ -338,6 +338,7 @@
 
   var msg=$('msg'), send=$('send');
   $('code').value=sGet('ps_code'); $('email').value=sGet('ps_email');
+  $('email').addEventListener('blur',function(){var v=this.value.trim();if(v&&!GMAIL.test(v)){say('Ошибка: нужен адрес Gmail — …@gmail.com.','err')}});
   function say(t,k){msg.className='msg'+(k?' '+k:'');msg.textContent=t}
   function resetFile(){picked=null;$('file').value='';$('fileName').textContent=EMPTY_NAME;$('fileHint').textContent=EMPTY_HINT}
   if(!API_URL){send.disabled=true;say('Форма ещё не подключена — пока переводите через чат.','err');}
@@ -361,7 +362,7 @@
     if(!API_URL) return;
     var code=$('code').value.trim(), email=$('email').value.trim(), file=picked;
     if(!code){say('Введите код доступа.','err');$('code').focus();return}
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say('Введите корректный e-mail.','err');$('email').focus();return}
+    if(!GMAIL.test(email)){say('Ошибка: нужен адрес Gmail — …@gmail.com.','err');$('email').focus();return}
     if(!file){say('Выберите PDF.','err');return}
     send.disabled=true; send.innerHTML='<span class="spin" aria-hidden="true"></span>Отправляю…'; say('');
     var r=new FileReader();
