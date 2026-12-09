@@ -139,6 +139,15 @@
   .link{appearance:none;border:0;background:none;padding:0;margin-left:6px;font:inherit;color:var(--teal);text-decoration:underline;cursor:pointer}
   .link:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
 
+  .tipw{position:relative;display:inline-flex}
+  .tipb{appearance:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #B8C2C4;background:#fff;color:var(--muted);font:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:color .15s,border-color .15s,background .15s}
+  .tipb:hover,.tipw.open .tipb{border-color:var(--teal);color:#fff;background:var(--teal)}
+  .tipb:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .tipt{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);width:260px;background:var(--ink);color:#fff;font-size:14px;font-weight:400;line-height:1.45;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(39,45,49,.18);opacity:0;visibility:hidden;transition:opacity .15s;z-index:5;pointer-events:none}
+  .tipt::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:var(--ink)}
+  .tipw:hover .tipt,.tipw.open .tipt,.tipb:focus-visible+.tipt{opacity:1;visibility:visible}
+  @media (max-width:640px){.tipt{left:auto;right:-10px;transform:none}.tipt::before{left:auto;right:16px;transform:rotate(45deg)}}
+
   footer{margin-top:28px;text-align:center;font-size:14px;color:var(--muted)}
 
   @media (max-width:640px){
@@ -252,8 +261,7 @@
       <li class="you">
         <div class="num">1</div>
         <div>
-          <div class="st">Загрузите PDF <span class="who">Вы</span></div>
-          <p>Код доступа и Gmail нужны только при первой отправке — дальше страница их запомнит.</p>
+          <div class="st">Загрузите PDF <span class="who">Вы</span><span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tip1">?</button><span class="tipt" role="tooltip" id="tip1">Код доступа и Gmail нужны только при первой отправке — дальше страница их запомнит.</span></span></div>
           <form class="upload" id="form" novalidate>
             <div class="me" id="me" hidden>Отправляет: <b id="meEmail"></b> <button type="button" class="link" id="meChange">Изменить</button></div>
             <div class="row" id="creds">
@@ -277,8 +285,7 @@
       <li class="claude">
         <div class="num">2</div>
         <div>
-          <div class="st">Claude переводит <span class="who">Claude</span></div>
-          <p>В течение часа вносит сертификат в реестр, переводит и присылает письмо с темой <b>«На проверку»</b>.</p>
+          <div class="st">Claude переводит <span class="who">Claude</span><span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tip2">?</button><span class="tipt" role="tooltip" id="tip2">В течение часа вносит сертификат в реестр, переводит и присылает письмо с темой «На проверку».</span></span></div>
         </div>
       </li>
       <li class="you">
@@ -307,8 +314,7 @@
       <li class="done">
         <div class="num">4</div>
         <div>
-          <div class="st">Готово <span class="who">Claude</span></div>
-          <p>В течение часа после отметки «Проверено» в реестре Claude разложит файлы:</p>
+          <div class="st">Готово <span class="who">Claude</span><span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tip3">?</button><span class="tipt" role="tooltip" id="tip3">В течение часа после отметки «Проверено» в реестре Claude разложит файлы.</span></span></div>
           <div class="out">
             <div class="o"><span class="ot">Word и PDF</span><span class="oa">→</span><span class="od">папка «Готово»</span></div>
             <div class="o"><span class="ot">Новые формы</span><span class="oa">→</span><span class="od">архив «Формы Сертификатов»</span></div>
@@ -345,6 +351,12 @@
   if(location.hash==='#form') select(tabs[1]);
   $('toChat').addEventListener('click',function(e){e.preventDefault();select(tabs[0]);tabs[0].focus();window.scrollTo({top:tabs[0].getBoundingClientRect().top+window.scrollY-20,behavior:'smooth'})});
 
+
+  document.querySelectorAll('.tipb').forEach(function(b){
+    b.addEventListener('click',function(e){e.stopPropagation();var w=b.parentNode,on=!w.classList.contains('open');document.querySelectorAll('.tipw.open').forEach(function(x){x.classList.remove('open')});if(on)w.classList.add('open');});
+  });
+  document.addEventListener('click',function(){document.querySelectorAll('.tipw.open').forEach(function(x){x.classList.remove('open')})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.tipw.open').forEach(function(x){x.classList.remove('open')})});
   document.querySelectorAll('[data-copy]').forEach(function(b){
     b.addEventListener('click',function(){
       var old=b.textContent;
