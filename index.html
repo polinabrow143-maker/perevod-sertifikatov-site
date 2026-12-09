@@ -254,7 +254,7 @@
   </section>
 
   <section class="card" role="tabpanel" id="panel-small" aria-labelledby="tab-small" hidden>
-    <h2 class="h-tip">Через форму <span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tipf0">?</button><span class="tipt" role="tooltip" id="tipf0">Работает по будням, 1:30–10:30 по времени Нидерландов.</span></span></h2>
+    <h2 class="h-tip">Через форму <span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tipf0">?</button><span class="tipt" role="tooltip" id="tipf0">Работает по будням, 1:00–12:00 по времени Нидерландов.</span></span></h2>
     <ol class="steps">
       <li class="you">
         <div class="num">1</div>
@@ -404,7 +404,7 @@
         .then(function(res){
           if(!res.ok){ if(res.auth===false){sSet('ps_code','');$('code').value='';showCreds(true)} throw new Error(res.error||'Ошибка сервера') }
           sSet('ps_code',code); sSet('ps_email',email); showCreds(false);
-          say('Готово: «'+res.data.name+'» в очереди. Письмо «На проверку» придёт на '+email+' в течение часа (будни, 1:30–10:30).','ok');
+          say('Готово: «'+res.data.name+'» в очереди. Письмо «На проверку» придёт на '+email+' в течение часа (будни, 1:00–12:00).','ok');
           resetFile();
         })
         .catch(function(err){say(err instanceof TypeError?'Нет связи с сервером. Проверьте интернет или переведите через чат.':err.message,'err')})
