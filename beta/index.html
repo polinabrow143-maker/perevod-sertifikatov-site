@@ -185,7 +185,9 @@
   .btns{display:flex;gap:10px;flex-wrap:wrap}
 
   .beta{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--peach);color:#fff;letter-spacing:.04em}
+  .steps>li>div{min-width:0}
   .certrow{display:flex;gap:10px;margin-bottom:12px}
+  .certrow select{width:100%;text-overflow:ellipsis}
   .certrow select{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid #D5D9DB;background:#fff;color:var(--ink)}
   .certrow select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
   .btn.small{padding:9px 14px;font-size:14px}
@@ -281,7 +283,7 @@
           <form class="upload" id="rform" novalidate>
             <label class="f" for="cert">Сертификат</label>
             <div class="certrow">
-              <select id="cert" disabled><option value="">Сначала отправьте PDF в шаге 1 — страница запомнит код и Gmail</option></select>
+              <select id="cert" disabled><option value="">Список появится после ввода кода и Gmail в шаге 1</option></select>
               <button type="button" class="btn ghost small" id="reload">Обновить</button>
             </div>
             <div class="choice" role="radiogroup" aria-label="Результат проверки">
@@ -300,20 +302,6 @@
             </div>
           </form>
           <p class="alt">Можно и по-старому: <a href="https://drive.google.com/drive/folders/1txrkoPZGTWR5-AD2kIGw1puQwWSem08l" target="_blank" rel="noopener">папка «На проверку»</a> и <a href="https://docs.google.com/spreadsheets/d/1AzQY5_hxx9QlFLZksBg7szGftuqz_M8bI1WV2_QShEk" target="_blank" rel="noopener">реестр</a>.</p>
-        </div>
-      </li>
-                <li>В реестре поставьте статус <b>«Проверено»</b></li>
-              </ol>
-            </div>
-            <div class="branch ok">
-              <div class="bh"><span class="bd" aria-hidden="true">✓</span>Нет замечаний</div>
-              <p class="bp">Просто поставьте в реестре статус <b>«Проверено»</b></p>
-            </div>
-          </div>
-          <div class="acts">
-            <a class="btn ghost" href="https://drive.google.com/drive/folders/1txrkoPZGTWR5-AD2kIGw1puQwWSem08l" target="_blank" rel="noopener">Папка «На проверку»</a>
-            <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1AzQY5_hxx9QlFLZksBg7szGftuqz_M8bI1WV2_QShEk" target="_blank" rel="noopener">Реестр сертификатов</a>
-          </div>
         </div>
       </li>
       <li class="done">
