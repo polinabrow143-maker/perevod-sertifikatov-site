@@ -104,7 +104,7 @@
   details.setup summary::after{content:"+";font-size:22px;color:var(--teal);line-height:1}
   details.setup[open] summary::after{content:"−"}
   .setlist{list-style:none;margin:0;padding:0 18px 18px;display:flex;flex-direction:column;gap:10px}
-  .setlist li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+  .setlist li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
   .setlist .t{font-weight:600;font-size:15px}
   .setlist .d{font-size:13px;color:var(--muted)}
 
@@ -155,6 +155,17 @@
   @media (max-width:640px){.tipt{left:auto;right:-10px;transform:none}.tipt::before{left:auto;right:16px;transform:rotate(45deg)}}
 
   h2.h-tip{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+
+  details.how{flex-basis:100%;border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:var(--ink)}
+  details.setup details.how summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;padding:0;font-weight:600;color:var(--teal)}
+  details.setup details.how summary::after{content:none}
+  details.how summary::-webkit-details-marker{display:none}
+  details.how summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-size:16px;line-height:1}
+  details.how[open] summary::before{content:"−"}
+  details.how summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+  details.how ol{margin:10px 0 6px;padding-left:22px}
+  details.how ol li{display:list-item;padding:0;border:0;background:none;border-radius:0;margin:4px 0}
+  details.how p{margin:8px 0 0;color:var(--muted)}
 
   footer{margin-top:28px;text-align:center;font-size:14px;color:var(--muted)}
 
@@ -251,7 +262,19 @@
     <details class="setup">
       <summary>Первый раз? Настройка за 5 минут</summary>
       <ol class="setlist">
-        <li><div><div class="t">1. Загрузите навык в Claude</div><div class="d">Файл на Google Диске · Настройки → Навыки → загрузить zip</div></div><a class="btn ghost" href="https://drive.google.com/uc?export=download&amp;id=1iQ-g4eb2Ne7vz8SsAIhTTngWVNb2j8Y5" target="_blank" rel="noopener">Скачать навык</a></li>
+        <li><div><div class="t">1. Загрузите навык в Claude</div><div class="d">Файл на Google Диске · Настройки → Навыки → загрузить zip</div></div><a class="btn ghost" href="https://drive.google.com/uc?export=download&amp;id=1iQ-g4eb2Ne7vz8SsAIhTTngWVNb2j8Y5" target="_blank" rel="noopener">Скачать навык</a>
+          <details class="how">
+            <summary>Как добавить навык в Claude</summary>
+            <ol>
+              <li>Нажмите «Скачать навык». Сохранится файл <b>perevod-sertifikatov.zip</b> — <b>не распаковывайте</b> его.</li>
+              <li>Откройте <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> → слева внизу нажмите на своё имя → <b>«Настройки»</b>.</li>
+              <li>Откройте раздел <b>«Навыки»</b> (он может находиться внутри «Возможности»).</li>
+              <li>Нажмите <b>«Загрузить навык»</b> и выберите скачанный zip-файл.</li>
+              <li>Проверьте, что у навыка <b>perevod-sertifikatov</b> включён переключатель.</li>
+            </ol>
+            <p><b>Обновляете навык?</b> Сначала удалите старый (⋯ → «Удалить»), потом загрузите новый.</p>
+          </details>
+        </li>
         <li><div><div class="t">2. Подключите Google Диск, Таблицы и Gmail</div><div class="d">Настройки → Коннекторы</div></div><a class="btn ghost" href="https://claude.ai/settings/connectors" target="_blank" rel="noopener">Открыть настройки</a></li>
         <li><div><div class="t">3. Получите доступ к папке «Сертификаты»</div><div class="d">Попросите доступ «Редактор»</div></div><a class="btn ghost" href="https://drive.google.com/drive/folders/1tPvauFwxJi4nEXLRVDkt_XHjNJUX3S8L" target="_blank" rel="noopener">Папка на Диске</a></li>
       </ol>
