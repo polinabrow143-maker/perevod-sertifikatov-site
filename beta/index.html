@@ -202,6 +202,12 @@
   p.alt{margin-top:10px;font-size:14px}
   @media (max-width:640px){.choice{grid-template-columns:1fr}.certrow{flex-direction:column}}
 
+  #panel-small .upload#form{margin-top:4px}
+  details.more{margin-top:14px}
+  details.more .more-body{padding:0 18px 18px}
+  details.more .more-body .upload{margin-top:0;background:#fff}
+  details.more .steps p{margin-top:2px}
+
   footer{margin-top:28px;text-align:center;font-size:14px;color:var(--muted)}
 
   @media (max-width:640px){
@@ -245,12 +251,7 @@
 
   <section class="card" role="tabpanel" id="panel-small" aria-labelledby="tab-small">
     <h2 class="h-tip">Через форму <span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tipf0">?</button><span class="tipt" role="tooltip" id="tipf0">Работает по будням, 1:00–12:00 по времени Нидерландов.</span></span></h2>
-    <ol class="steps">
-      <li class="you">
-        <div class="num">1</div>
-        <div>
-          <div class="st">Загрузите PDF <span class="who">Вы</span><span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tip1">?</button><span class="tipt" role="tooltip" id="tip1">Код доступа и Gmail нужны только при первой отправке — дальше страница их запомнит.</span></span></div>
-          <form class="upload" id="form" novalidate>
+    <form class="upload" id="form" novalidate>
             <div class="me" id="me" hidden>Отправляет: <b id="meEmail"></b> <button type="button" class="link" id="meChange">Изменить</button></div>
             <div class="row" id="creds">
               <div><label class="f" for="code">Код доступа</label><input type="password" id="code" autocomplete="current-password" required></div>
@@ -267,23 +268,15 @@
               <div class="msg" id="msg" role="status" aria-live="polite"></div>
             </div>
           </form>
-          <div class="warn" id="warn" hidden><b>Внимание!</b> Файл больше 1 МБ — он может не пройти автоматически. Если на почту придёт письмо с ошибкой, переведите этот файл через чат — <a href="#" id="toChat">см. вкладку 2</a>.</div>
-        </div>
-      </li>
-      <li class="claude">
-        <div class="num">2</div>
-        <div>
-          <div class="st">Claude переводит <span class="who">Claude</span><span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tip2">?</button><span class="tipt" role="tooltip" id="tip2">В течение часа вносит сертификат в реестр, переводит и присылает письмо с темой «На проверку» — файл перевода сразу во вложении.</span></span></div>
-        </div>
-      </li>
-      <li class="you">
-        <div class="num">3</div>
-        <div>
-          <div class="st">Проверьте перевод <span class="who">Вы</span><span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tipr">?</button><span class="tipt" role="tooltip" id="tipr">Word пришёл вам в письме «На проверку». Проверьте его у себя и завершите проверку здесь — в папки заходить не нужно.</span></span></div>
-          <form class="upload" id="rform" novalidate>
+    <div class="warn" id="warn" hidden><b>Внимание!</b> Файл больше 1 МБ — он может не пройти автоматически. Если на почту придёт письмо с ошибкой, переведите этот файл через чат — <a href="#" id="toChat">см. вкладку 2</a>.</div>
+
+    <details class="setup more" id="reviewBox">
+      <summary>Проверили перевод? Завершите проверку здесь</summary>
+      <div class="more-body">
+        <form class="upload" id="rform" novalidate>
             <label class="f" for="cert">Сертификат</label>
             <div class="certrow">
-              <select id="cert" disabled><option value="">Список появится после ввода кода и Gmail в шаге 1</option></select>
+              <select id="cert" disabled><option value="">Список появится после ввода кода и Gmail в форме выше</option></select>
               <button type="button" class="btn ghost small" id="reload">Обновить</button>
             </div>
             <div class="choice" role="radiogroup" aria-label="Результат проверки">
@@ -301,21 +294,26 @@
               <div class="msg" id="rmsg" role="status" aria-live="polite"></div>
             </div>
           </form>
-          <p class="alt">Можно и по-старому: <a href="https://drive.google.com/drive/folders/1txrkoPZGTWR5-AD2kIGw1puQwWSem08l" target="_blank" rel="noopener">папка «На проверку»</a> и <a href="https://docs.google.com/spreadsheets/d/1AzQY5_hxx9QlFLZksBg7szGftuqz_M8bI1WV2_QShEk" target="_blank" rel="noopener">реестр</a>.</p>
-        </div>
-      </li>
-      <li class="done">
-        <div class="num">4</div>
-        <div>
-          <div class="st">Готово <span class="who">Claude</span><span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tip3">?</button><span class="tipt" role="tooltip" id="tip3">В течение часа после отметки «Проверено» в реестре Claude разложит файлы. На почту придёт письмо с темой «Готово» — Word и PDF во вложении.</span></span></div>
-          <div class="out">
-            <div class="o"><span class="ot">Word и PDF</span><span class="oa">→</span><span class="od">папка «Готово»</span></div>
-            <div class="o"><span class="ot">Новые формы</span><span class="oa">→</span><span class="od">архив «Формы Сертификатов»</span></div>
-          </div>
-          <div class="acts"><a class="btn ghost" href="https://drive.google.com/drive/folders/1ed-jZNTLMiEZQnMyc5HVUlFi0yyLTK-9" target="_blank" rel="noopener">Папка «Готово»</a></div>
-        </div>
-      </li>
-    </ol>
+        <p class="alt">Можно и по-старому: <a href="https://drive.google.com/drive/folders/1txrkoPZGTWR5-AD2kIGw1puQwWSem08l" target="_blank" rel="noopener">папка «На проверку»</a> и <a href="https://docs.google.com/spreadsheets/d/1AzQY5_hxx9QlFLZksBg7szGftuqz_M8bI1WV2_QShEk" target="_blank" rel="noopener">реестр</a>.</p>
+      </div>
+    </details>
+
+    <details class="setup more">
+      <summary>Как это работает</summary>
+      <div class="more-body">
+        <ol class="steps">
+          <li class="you"><div class="num">1</div><div><div class="st">Загрузите PDF <span class="who">Вы</span></div><p>Код доступа и Gmail нужны только при первой отправке — дальше страница их запомнит.</p></div></li>
+          <li class="claude"><div class="num">2</div><div><div class="st">Claude переводит <span class="who">Claude</span></div><p>В течение часа (будни, 1:00–12:00) вносит сертификат в реестр, переводит и присылает письмо с темой «На проверку» — файл перевода сразу во вложении.</p></div></li>
+          <li class="you"><div class="num">3</div><div><div class="st">Проверьте перевод <span class="who">Вы</span></div><p>Есть замечания — исправьте Word у себя и загрузите его в блоке «Проверили перевод?». Нет замечаний — просто отметьте это там же.</p></div></li>
+          <li class="done"><div class="num">4</div><div><div class="st">Готово <span class="who">Claude</span></div>
+            <div class="out">
+              <div class="o"><span class="ot">Word и PDF</span><span class="oa">→</span><span class="od">папка «Готово»</span></div>
+              <div class="o"><span class="ot">Новые формы</span><span class="oa">→</span><span class="od">архив «Формы Сертификатов»</span></div>
+            </div>
+            <p class="after">В течение часа после завершения проверки. На почту придёт письмо с темой «Готово» — Word и PDF во вложении.</p></div></li>
+        </ol>
+      </div>
+    </details>
 
     <details class="setup">
       <summary>Первый раз? Доступ к папке и код</summary>
@@ -473,7 +471,7 @@
     e.preventDefault();
     var c=creds();
     if(!API_URL){rsay('Тестовая форма ещё не подключена.','err');return}
-    if(!c.code||!GMAIL.test(c.email)){showCreds(true);rsay('Введите код доступа и Gmail в шаге 1.','err');return}
+    if(!c.code||!GMAIL.test(c.email)){showCreds(true);rsay('Введите код доступа и Gmail в форме выше.','err');return}
     if(!sel.value){rsay('Выберите сертификат.','err');return}
     var m=mode(); if(!m){rsay('Отметьте: есть замечания или нет.','err');return}
     if(m==='fix'&&!rpicked){rsay('Загрузите исправленный Word.','err');return}
