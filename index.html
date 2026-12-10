@@ -214,18 +214,88 @@
   <section class="choose" aria-labelledby="choose-h">
     <h2 id="choose-h">Как перевести сертификат?</h2>
     <div class="paths" role="tablist" aria-label="Способ перевода">
-      <button class="path big" type="button" role="tab" id="tab-big" aria-controls="panel-big" aria-selected="true">
+      <button class="path small" type="button" role="tab" id="tab-small" aria-controls="panel-small" aria-selected="true">
         <span class="ic">1</span>
-        <span><b>Через чат Claude</b><span class="d">Сразу, в любое время, любой размер</span></span>
-      </button>
-      <button class="path small" type="button" role="tab" id="tab-small" aria-controls="panel-small" aria-selected="false" tabindex="-1">
-        <span class="ic">2</span>
         <span><b>Через форму</b><span class="d">Загрузите здесь — переведётся сам в течение часа</span></span>
+      </button>
+      <button class="path big" type="button" role="tab" id="tab-big" aria-controls="panel-big" aria-selected="false" tabindex="-1">
+        <span class="ic">2</span>
+        <span><b>Через чат Claude</b><span class="d">Сразу, в любое время, любой размер</span></span>
       </button>
     </div>
   </section>
 
-  <section class="card" role="tabpanel" id="panel-big" aria-labelledby="tab-big">
+  <section class="card" role="tabpanel" id="panel-small" aria-labelledby="tab-small">
+    <h2 class="h-tip">Через форму <span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tipf0">?</button><span class="tipt" role="tooltip" id="tipf0">Работает по будням, 1:00–12:00 по времени Нидерландов.</span></span></h2>
+    <ol class="steps">
+      <li class="you">
+        <div class="num">1</div>
+        <div>
+          <div class="st">Загрузите PDF <span class="who">Вы</span><span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tip1">?</button><span class="tipt" role="tooltip" id="tip1">Код доступа и Gmail нужны только при первой отправке — дальше страница их запомнит.</span></span></div>
+          <form class="upload" id="form" novalidate>
+            <div class="me" id="me" hidden>Отправляет: <b id="meEmail"></b> <button type="button" class="link" id="meChange">Изменить</button></div>
+            <div class="row" id="creds">
+              <div><label class="f" for="code">Код доступа</label><input type="password" id="code" autocomplete="current-password" required></div>
+              <div><label class="f" for="email">Ваш Gmail</label><input type="email" id="email" autocomplete="email" placeholder="name@gmail.com" required></div>
+            </div>
+            <label class="drop" id="drop">
+              <input type="file" id="file" accept=".pdf,application/pdf">
+              <span class="tag" aria-hidden="true">PDF</span>
+              <span class="fname"><span class="w" id="fileName">Перетащите файл сюда или нажмите, чтобы выбрать</span><br><span class="h" id="fileHint">Один PDF</span></span>
+              <button type="button" class="clear" id="clearFile" aria-label="Удалить файл" title="Удалить файл" hidden>×</button>
+            </label>
+            <div class="submit">
+              <button class="btn primary" type="submit" id="send">Отправить на перевод</button>
+              <div class="msg" id="msg" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+          <div class="warn" id="warn" hidden><b>Внимание!</b> Файл больше 1 МБ — он может не пройти автоматически. Если на почту придёт письмо с ошибкой, переведите этот файл через чат — <a href="#" id="toChat">см. вкладку 2</a>.</div>
+        </div>
+      </li>
+      <li class="claude">
+        <div class="num">2</div>
+        <div>
+          <div class="st">Claude переводит <span class="who">Claude</span><span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tip2">?</button><span class="tipt" role="tooltip" id="tip2">В течение часа вносит сертификат в реестр, переводит и присылает письмо с темой «На проверку».</span></span></div>
+        </div>
+      </li>
+      <li class="you">
+        <div class="num">3</div>
+        <div>
+          <div class="st">Проверьте перевод <span class="who">Вы</span></div>
+          <div class="fork">
+            <div class="branch fix">
+              <div class="bh"><span class="bd" aria-hidden="true">✎</span>Есть замечания</div>
+              <ol class="bs">
+                <li>Исправьте Word прямо в папке «На проверку», имя файла не меняйте</li>
+                <li>В реестре поставьте статус <b>«Проверено»</b></li>
+              </ol>
+            </div>
+            <div class="branch ok">
+              <div class="bh"><span class="bd" aria-hidden="true">✓</span>Нет замечаний</div>
+              <p class="bp">Просто поставьте в реестре статус <b>«Проверено»</b></p>
+            </div>
+          </div>
+          <div class="acts">
+            <a class="btn ghost" href="https://drive.google.com/drive/folders/1txrkoPZGTWR5-AD2kIGw1puQwWSem08l" target="_blank" rel="noopener">Папка «На проверку»</a>
+            <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1AzQY5_hxx9QlFLZksBg7szGftuqz_M8bI1WV2_QShEk" target="_blank" rel="noopener">Реестр сертификатов</a>
+          </div>
+        </div>
+      </li>
+      <li class="done">
+        <div class="num">4</div>
+        <div>
+          <div class="st">Готово <span class="who">Claude</span><span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tip3">?</button><span class="tipt" role="tooltip" id="tip3">В течение часа после отметки «Проверено» в реестре Claude разложит файлы. На почту придёт письмо с темой «Готово».</span></span></div>
+          <div class="out">
+            <div class="o"><span class="ot">Word и PDF</span><span class="oa">→</span><span class="od">папка «Готово»</span></div>
+            <div class="o"><span class="ot">Новые формы</span><span class="oa">→</span><span class="od">архив «Формы Сертификатов»</span></div>
+          </div>
+          <div class="acts"><a class="btn ghost" href="https://drive.google.com/drive/folders/1ed-jZNTLMiEZQnMyc5HVUlFi0yyLTK-9" target="_blank" rel="noopener">Папка «Готово»</a></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="card" role="tabpanel" id="panel-big" aria-labelledby="tab-big" hidden>
     <h2>Через чат Claude</h2>
     <p class="lead">Любой размер, сразу и в любое время.</p>
     <ol class="steps">
@@ -298,76 +368,6 @@
     </details>
   </section>
 
-  <section class="card" role="tabpanel" id="panel-small" aria-labelledby="tab-small" hidden>
-    <h2 class="h-tip">Через форму <span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tipf0">?</button><span class="tipt" role="tooltip" id="tipf0">Работает по будням, 1:00–12:00 по времени Нидерландов.</span></span></h2>
-    <ol class="steps">
-      <li class="you">
-        <div class="num">1</div>
-        <div>
-          <div class="st">Загрузите PDF <span class="who">Вы</span><span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tip1">?</button><span class="tipt" role="tooltip" id="tip1">Код доступа и Gmail нужны только при первой отправке — дальше страница их запомнит.</span></span></div>
-          <form class="upload" id="form" novalidate>
-            <div class="me" id="me" hidden>Отправляет: <b id="meEmail"></b> <button type="button" class="link" id="meChange">Изменить</button></div>
-            <div class="row" id="creds">
-              <div><label class="f" for="code">Код доступа</label><input type="password" id="code" autocomplete="current-password" required></div>
-              <div><label class="f" for="email">Ваш Gmail</label><input type="email" id="email" autocomplete="email" placeholder="name@gmail.com" required></div>
-            </div>
-            <label class="drop" id="drop">
-              <input type="file" id="file" accept=".pdf,application/pdf">
-              <span class="tag" aria-hidden="true">PDF</span>
-              <span class="fname"><span class="w" id="fileName">Перетащите файл сюда или нажмите, чтобы выбрать</span><br><span class="h" id="fileHint">Один PDF</span></span>
-              <button type="button" class="clear" id="clearFile" aria-label="Удалить файл" title="Удалить файл" hidden>×</button>
-            </label>
-            <div class="submit">
-              <button class="btn primary" type="submit" id="send">Отправить на перевод</button>
-              <div class="msg" id="msg" role="status" aria-live="polite"></div>
-            </div>
-          </form>
-          <div class="warn" id="warn" hidden><b>Внимание!</b> Файл больше 1 МБ — он может не пройти автоматически. Если на почту придёт письмо с ошибкой, переведите этот файл через чат — <a href="#" id="toChat">см. вкладку 1</a>.</div>
-        </div>
-      </li>
-      <li class="claude">
-        <div class="num">2</div>
-        <div>
-          <div class="st">Claude переводит <span class="who">Claude</span><span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tip2">?</button><span class="tipt" role="tooltip" id="tip2">В течение часа вносит сертификат в реестр, переводит и присылает письмо с темой «На проверку».</span></span></div>
-        </div>
-      </li>
-      <li class="you">
-        <div class="num">3</div>
-        <div>
-          <div class="st">Проверьте перевод <span class="who">Вы</span></div>
-          <div class="fork">
-            <div class="branch fix">
-              <div class="bh"><span class="bd" aria-hidden="true">✎</span>Есть замечания</div>
-              <ol class="bs">
-                <li>Исправьте Word прямо в папке «На проверку», имя файла не меняйте</li>
-                <li>В реестре поставьте статус <b>«Проверено»</b></li>
-              </ol>
-            </div>
-            <div class="branch ok">
-              <div class="bh"><span class="bd" aria-hidden="true">✓</span>Нет замечаний</div>
-              <p class="bp">Просто поставьте в реестре статус <b>«Проверено»</b></p>
-            </div>
-          </div>
-          <div class="acts">
-            <a class="btn ghost" href="https://drive.google.com/drive/folders/1txrkoPZGTWR5-AD2kIGw1puQwWSem08l" target="_blank" rel="noopener">Папка «На проверку»</a>
-            <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1AzQY5_hxx9QlFLZksBg7szGftuqz_M8bI1WV2_QShEk" target="_blank" rel="noopener">Реестр сертификатов</a>
-          </div>
-        </div>
-      </li>
-      <li class="done">
-        <div class="num">4</div>
-        <div>
-          <div class="st">Готово <span class="who">Claude</span><span class="tipw"><button type="button" class="tipb" aria-label="Подсказка" aria-describedby="tip3">?</button><span class="tipt" role="tooltip" id="tip3">В течение часа после отметки «Проверено» в реестре Claude разложит файлы. На почту придёт письмо с темой «Готово».</span></span></div>
-          <div class="out">
-            <div class="o"><span class="ot">Word и PDF</span><span class="oa">→</span><span class="od">папка «Готово»</span></div>
-            <div class="o"><span class="ot">Новые формы</span><span class="oa">→</span><span class="od">архив «Формы Сертификатов»</span></div>
-          </div>
-          <div class="acts"><a class="btn ghost" href="https://drive.google.com/drive/folders/1ed-jZNTLMiEZQnMyc5HVUlFi0yyLTK-9" target="_blank" rel="noopener">Папка «Готово»</a></div>
-        </div>
-      </li>
-    </ol>
-  </section>
-
   <div class="note"><span class="i">i</span><div><b>Срочно?</b> Если перевод нужен сегодня — сразу используйте чат: он работает в любое время и без очереди.</div></div>
 
   <footer>Вопросы по процессу — к ответственному за перевод сертификатов</footer>
@@ -382,7 +382,7 @@
   function sGet(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
   function sSet(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
 
-  var tabs=[$('tab-big'),$('tab-small')];
+  var tabs=[$('tab-small'),$('tab-big')];
   function select(t){
     tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on;});
   }
@@ -390,8 +390,8 @@
     b.addEventListener('click',function(){select(b)});
     b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+1)%2];select(n);n.focus();e.preventDefault();}});
   });
-  if(location.hash==='#form') select(tabs[1]);
-  $('toChat').addEventListener('click',function(e){e.preventDefault();select(tabs[0]);tabs[0].focus();window.scrollTo({top:tabs[0].getBoundingClientRect().top+window.scrollY-20,behavior:'smooth'})});
+  if(location.hash==='#chat') select(tabs[1]);
+  $('toChat').addEventListener('click',function(e){e.preventDefault();select(tabs[1]);tabs[1].focus();window.scrollTo({top:tabs[1].getBoundingClientRect().top+window.scrollY-20,behavior:'smooth'})});
 
 
   document.querySelectorAll('.tipb').forEach(function(b){
